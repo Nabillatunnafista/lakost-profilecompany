@@ -9,6 +9,9 @@ class WilayahApiController extends Controller
 {
     public function index()
     {
-        return response()->json(Wilayah::all());
+        return response()->json(
+            Wilayah::orderBy('nama_kecamatan')
+                ->get()
+        );
     }
 }

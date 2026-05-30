@@ -17,6 +17,9 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             AreaSeeder::class,
+            KostSeeder::class,
+            KategoriSeeder::class,
+            WilayahSeeder::class,
         ]);
     }
 }

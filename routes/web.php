@@ -12,12 +12,25 @@ use App\Http\Controllers\Admin\ProfilController;
 use App\Http\Controllers\Admin\BookingController;
 use App\Http\Controllers\Admin\PembayaranController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\File; // Tambahkan ini agar File::exists bekerja
 
 /* ── PUBLIC ROUTES ── */
 Route::get('/',        [PageController::class, 'home'])   ->name('home');
 Route::get('/about',   [PageController::class, 'about'])  ->name('about');
 Route::get('/contact', [PageController::class, 'contact'])->name('contact');
 Route::post('/contact',[ContactController::class, 'store'])->name('contact.store');
+
+/* ── RUTE FOTO PUBLIK (Diletakkan di luar admin/auth agar bisa diakses Flutter) ── */
+Route::get('/profiles/{filename}', function ($filename) {
+    // Arahkan ke lokasi fisik file foto kamu
+    $path = public_path('profiles/' . $filename);
+    
+    if (!File::exists($path)) {
+        abort(404);
+    }
+    
+    return response()->file($path);
+});
 
 /* ── ADMIN ROUTES ── */
 Route::prefix('admin')->name('admin.')->group(function () {
@@ -43,6 +56,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::delete('/kost/foto/{id}', [KostController::class, 'destroyFoto'])->name('kost.foto.destroy');
         Route::get('/profil',  [ProfilController::class, 'adminProfil'])->name('profil');
         Route::put('/profil',  [ProfilController::class, 'updateProfil'])->name('profil.update');
+        
         // BOOKING
         Route::get('/booking', [BookingController::class, 'index'])->name('booking.index');
         Route::get('/booking/create', [BookingController::class, 'create'])->name('booking.create');

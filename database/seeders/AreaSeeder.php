@@ -3,41 +3,65 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use App\Models\Area; // Pastikan memanggil Model Area
+use Illuminate\Support\Facades\DB;
 
 class AreaSeeder extends Seeder
 {
     public function run(): void
     {
-        $data = [
+        DB::table('areas')->truncate();
+
+        $areas = [
+
             [
-                'name' => 'Sukodadi',
-                'description' => 'Area strategis dekat stasiun dan pusat kuliner.'
+                'id' => 1,
+                'nama_area' => 'Lamongan',
+                'deskripsi' => 'Pusat Kota Lamongan'
             ],
+
             [
-                'name' => 'Babat',
-                'description' => 'Kota perdagangan, cocok untuk pekerja dan mahasiswa.'
+                'id' => 2,
+                'nama_area' => 'Sukodadi',
+                'deskripsi' => 'Area dekat UNISDA'
             ],
+
             [
-                'name' => 'Lamongan Kota',
-                'description' => 'Pusat pemerintahan dan dekat dengan berbagai kampus.'
+                'id' => 3,
+                'nama_area' => 'Paciran',
+                'deskripsi' => 'Area INSUD dan Wisata'
             ],
+
             [
-                'name' => 'Paciran',
-                'description' => 'Area pesisir dengan akses wisata dan pendidikan.'
+                'id' => 4,
+                'nama_area' => 'Babat',
+                'deskripsi' => 'Pusat perdagangan Babat'
             ],
+
             [
-                'name' => 'Karanggeneng',
-                'description' => 'Lingkungan asri dan tenang untuk hunian.'
+                'id' => 5,
+                'nama_area' => 'Deket',
+                'deskripsi' => 'Area dekat kota'
             ],
+
             [
-                'name' => 'Sekaran',
-                'description' => 'Dekat dengan area kampus dan pemukiman mahasiswa.'
+                'id' => 6,
+                'nama_area' => 'Sekaran',
+                'deskripsi' => 'Area kampus dan pondok'
+            ],
+
+            [
+                'id' => 7,
+                'nama_area' => 'Tikung',
+                'deskripsi' => 'Area strategis Lamongan'
+            ],
+
+            [
+                'id' => 8,
+                'nama_area' => 'Mantup',
+                'deskripsi' => 'Area tenang dan nyaman'
             ],
         ];
 
-        foreach ($data as $item) {
-            Area::create($item);
-        }
+        DB::table('areas')->insert($areas);
     }
 }
