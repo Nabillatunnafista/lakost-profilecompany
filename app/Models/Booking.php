@@ -10,20 +10,23 @@ class Booking extends Model
         'user_id',
         'kost_id',
         'tanggal_booking',
-        'status'
+        'tanggal_mulai',
+        'tanggal_akhir',
+        'total',
+        'durasi_bulan',
+        'status',
     ];
 
-    // relasi ke user
-    public function user(){
-    return $this->belongsTo(User::class);
+    public function user()
+    {
+        return $this->belongsTo(User::class);
     }
 
-    // relasi ke kost
-    public function kost(){
-    return $this->belongsTo(Kost::class);
+    public function kost()
+    {
+        return $this->belongsTo(Kost::class);
     }
 
-    // relasi ke pembayaran
     public function pembayaran()
     {
         return $this->hasOne(Pembayaran::class);

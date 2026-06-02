@@ -7,8 +7,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (sidebarToggle && sidebar && adminMain) {
         sidebarToggle.addEventListener('click', () => {
-            sidebar.classList.toggle('collapsed');
-            adminMain.classList.toggle('expanded');
+            sidebar.classList.toggle('open');
+            // adminMain.classList.toggle('expanded'); // Optional if you want main content to expand
         });
     }
 

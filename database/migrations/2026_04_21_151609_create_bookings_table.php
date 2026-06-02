@@ -11,14 +11,30 @@ return new class extends Migration
      */
     public function up(): void
     {
-       Schema::create('bookings', function (Blueprint $table) {
-        $table->id();
-        $table->foreignId('user_id')->constrained()->cascadeOnDelete();
-        $table->foreignId('kost_id')->constrained()->cascadeOnDelete();
-        $table->date('tanggal_booking');
-        $table->enum('status', ['pending','disetujui','ditolak'])->default('pending');
-        $table->timestamps();
-    });
+        Schema::create('bookings', function (Blueprint $table) {
+
+            $table->id();
+
+            /// USER
+            $table->foreignId('user_id')
+                ->constrained('users')
+                ->cascadeOnDelete();
+
+            /// KOST
+            $table->foreignId('kost_id')
+                ->constrained('kost')
+                ->cascadeOnDelete();
+
+            $table->date('tanggal_booking');
+
+            $table->enum('status', [
+                'pending',
+                'disetujui',
+                'ditolak'
+            ])->default('pending');
+
+            $table->timestamps();
+        });
     }
 
     /**

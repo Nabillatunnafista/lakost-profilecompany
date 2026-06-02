@@ -69,30 +69,6 @@
     </div>
 </section>
 
-{{-- ═══ AREA CAKUPAN ═══ --}}
-<section class="areas section">
-    <div class="container">
-        <div class="text-center reveal">
-            <div class="tag"><i class="fas fa-map-marker-alt"></i> Area Cakupan</div>
-            <h2 class="section-title">Jangkauan di Seluruh Lamongan</h2>
-            <p class="section-sub">Kami melayani berbagai kecamatan strategis di Kabupaten Lamongan.</p>
-        </div>
-        <div class="areas-grid">
-            @foreach($areas as $area)
-            <div class="area-item reveal">
-                <div class="area-ic"><i class="fas fa-map-marker-alt"></i></div>
-                <div>
-                    <h4>{{ $area->name }}</h4>
-                    @if($area->description)
-                        <p>{{ $area->description }}</p>
-                    @endif
-                </div>
-            </div>
-            @endforeach
-        </div>
-    </div>
-</section>
-
 {{-- ═══ CTA BANNER (FULL WIDTH) ═══ --}}
 <section class="cta-banner">
     <div class="container">

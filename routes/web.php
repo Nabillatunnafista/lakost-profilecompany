@@ -31,28 +31,31 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
     // Dashboard & CRUD (Hanya untuk yang sudah login)
     Route::middleware(['auth'])->group(function () {
-        
+
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
         Route::resource('users',    UserController::class);
-        Route::resource('profiles', ProfilController::class)->except(['show']);
+
+        // Profiles: hanya butuh store, update, destroy (tampilan ada di halaman users)
+        Route::resource('profiles', ProfilController::class)->only(['store', 'update', 'destroy']);
+
         Route::resource('kategori', KategoriController::class)->except(['show']);
         Route::resource('wilayah',  WilayahController::class)->except(['show']);
         Route::resource('kost',     KostController::class)->except(['show']);
-        
+
         Route::delete('/kost/foto/{id}', [KostController::class, 'destroyFoto'])->name('kost.foto.destroy');
+
         Route::get('/profil',  [ProfilController::class, 'adminProfil'])->name('profil');
         Route::put('/profil',  [ProfilController::class, 'updateProfil'])->name('profil.update');
+
         // BOOKING
-        Route::get('/booking', [BookingController::class, 'index'])->name('booking.index');
-        Route::get('/booking/create', [BookingController::class, 'create'])->name('booking.create');
-        Route::post('/booking', [BookingController::class, 'store'])->name('booking.store');
-        Route::get('/booking/{id}/{status}', [BookingController::class, 'updateStatus']);
-        Route::delete('/booking/{id}', [BookingController::class, 'destroy'])->name('booking.destroy');
+        Route::get('/booking',              [BookingController::class, 'index'])->name('booking.index');
+        Route::get('/booking/{id}/{status}', [BookingController::class, 'updateStatus'])->name('booking.update');
+        Route::delete('/booking/{id}',       [BookingController::class, 'destroy'])->name('booking.destroy');
 
         // PEMBAYARAN
-        Route::get('/pembayaran', [PembayaranController::class, 'index'])->name('pembayaran.index');
-        Route::get('/pembayaran/{id}/{status}', [PembayaranController::class, 'updateStatus']);
-        Route::delete('/pembayaran/{id}', [PembayaranController::class, 'destroy'])->name('pembayaran.destroy');
+        Route::get('/pembayaran',              [PembayaranController::class, 'index'])->name('pembayaran.index');
+        Route::get('/pembayaran/{id}/{status}', [PembayaranController::class, 'updateStatus'])->name('pembayaran.update');
+        Route::delete('/pembayaran/{id}',       [PembayaranController::class, 'destroy'])->name('pembayaran.destroy');
     });
 });

@@ -222,23 +222,29 @@
 
 /* Untuk Tablet & HP (Layar di bawah 900px) */
 @media (max-width: 900px) {
-    .hero-grid {
-        grid-template-columns: 1fr;
+    .hero-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
         text-align: center;
     }
 
-    .hero-image {
-        height: 50vh;
-        margin-top: 30px;
-    }
-
-    .photo-frame::after {
-        /* Gradasi berubah arah dari atas ke bawah pada layar kecil */
-        background: linear-gradient(to bottom, #093478 0%, transparent 100%);
+    .hero-left {
+        width: 100%;
+        text-align: center;
     }
 
     .hero-actions {
+        display: flex;
         justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-top: 20px;
+    }
+
+    .hero-right {
+        width: 100%;
+        opacity: 0.25;
     }
 
     .svc-grid,
@@ -255,22 +261,21 @@
 
 /* Penyesuaian Khusus HP (768px ke bawah) */
 @media (max-width: 768px) {
-    .hero-left {
-        width: 100%;
-        text-align: center;
-    }
-
-    .hero-right {
-        width: 100%;
-        opacity: 0.2; /* Menipiskan gambar agar teks tetap terbaca di layar sempit */
-    }
-
-    .cta-row {
+    .hero-actions {
         flex-direction: column;
-        text-align: center;
+        width: 100%;
     }
-
+    .hero-actions .btn {
+        width: 100%;
+        justify-content: center;
+    }
+    
     .cta-btns-wrapper {
+        flex-direction: column;
+        width: 100%;
+    }
+    .cta-btns-wrapper .btn {
+        width: 100%;
         justify-content: center;
     }
 }

@@ -46,7 +46,7 @@
         <tbody>
             @forelse($kosts ?? [] as $kost)
             <tr data-kategori="{{ $kost->kategori_id }}" data-wilayah="{{ $kost->wilayah_id }}">
-                <td>{{ $kost->id }}</td>
+                <td>{{ $loop->iteration + ($kosts->firstItem() - 1) }}</td>
                 <td>
                     @if($kost->fotos->count())
                         <img src="{{ asset('storage/'.$kost->fotos->first()->foto) }}" class="table-kost-img" alt="foto">

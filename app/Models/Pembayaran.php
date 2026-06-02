@@ -9,6 +9,7 @@ class Pembayaran extends Model
     protected $fillable = [
         'booking_id',
         'bukti_pembayaran',
+        'metode_pembayaran',
         'status'
     ];
 

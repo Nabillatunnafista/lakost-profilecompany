@@ -8,8 +8,6 @@
 <div class="table-card">
 
     <div class="table-header">
-        <div class="table-title">Daftar Kategori</div>
-
         <button class="btn-add" onclick="openModal('modalAddKategori')">
             <i class="fas fa-plus"></i> Tambah Kategori
         </button>
@@ -37,12 +35,12 @@
             <td>
                 <div class="action-group">
                     <div class="btn-icon btn-edit"
-                        onclick="openEditKategori({{ $kat->id }}, '{{ $kat->nama_kategori }}', '{{ $kat->deskripsi }}')">
+                        onclick="openEditKategori({{ $kat->id }}, '{{ addslashes($kat->nama_kategori) }}', '{{ addslashes($kat->deskripsi) }}')">
                         <i class="fas fa-pen"></i>
                     </div>
 
                     <div class="btn-icon btn-delete"
-                        onclick="confirmDelete('{{ route('admin.kategori.destroy',$kat->id) }}')">
+                        onclick="confirmDelete('{{ route('admin.kategori.destroy', $kat->id) }}', '{{ addslashes($kat->nama_kategori) }}')">
                         <i class="fas fa-trash"></i>
                     </div>
                 </div>
@@ -55,24 +53,26 @@
         @endforelse
         </tbody>
     </table>
-    
-        {{-- MODAL TAMBAH --}}
+
+    {{-- MODAL TAMBAH --}}
     <div class="modal-overlay" id="modalAddKategori">
         <div class="modal-card">
             <div class="modal-header">
                 <h3>Tambah Kategori</h3>
-                <button class="modal-close" onclick="closeModal('modalAddKategori')">×</button>
+                <button class="modal-close" onclick="closeModal('modalAddKategori')">&times;</button>
             </div>
 
             <form action="{{ route('admin.kategori.store') }}" method="POST">
                 @csrf
 
                 <div class="form-group">
+                    <label>Nama Kategori</label>
                     <input type="text" name="nama_kategori" class="form-control" placeholder="Nama kategori" required>
                 </div>
 
                 <div class="form-group">
-                    <textarea name="deskripsi" class="form-control" placeholder="Deskripsi"></textarea>
+                    <label>Deskripsi</label>
+                    <textarea name="deskripsi" class="form-control" placeholder="Deskripsi (opsional)"></textarea>
                 </div>
 
                 <div class="modal-footer">
@@ -88,7 +88,7 @@
         <div class="modal-card">
             <div class="modal-header">
                 <h3>Edit Kategori</h3>
-                <button class="modal-close" onclick="closeModal('modalEditKategori')">×</button>
+                <button class="modal-close" onclick="closeModal('modalEditKategori')">&times;</button>
             </div>
 
             <form id="formEditKategori" method="POST">
@@ -96,10 +96,12 @@
                 @method('PUT')
 
                 <div class="form-group">
+                    <label>Nama Kategori</label>
                     <input type="text" id="editNamaKategori" name="nama_kategori" class="form-control" required>
                 </div>
 
                 <div class="form-group">
+                    <label>Deskripsi</label>
                     <textarea id="editDeskripsiKategori" name="deskripsi" class="form-control"></textarea>
                 </div>
 
@@ -107,12 +109,6 @@
                     <button type="button" class="btn-cancel" onclick="closeModal('modalEditKategori')">Batal</button>
                     <button type="submit" class="btn-save">Update</button>
                 </div>
-                <form action="{{ route('admin.kategori.destroy', $kat->id) }}" method="POST" style="display:inline;">
-                    @csrf
-                    @method('DELETE')
-                    <button type="submit" class="btn-action delete">🗑</button>
-                    onclick="return confirm('Yakin mau hapus?')"
-                </form>
             </form>
         </div>
     </div>

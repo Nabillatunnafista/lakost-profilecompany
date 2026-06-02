@@ -8,6 +8,18 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
+    <style>
+        /* ── Topbar avatar foto profil ── */
+        .topbar-admin { display: flex; align-items: center; gap: 12px; }
+        .topbar-admin-info { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.2; }
+        .topbar-admin-info strong { font-size: .9rem; color: #1e3a8a; }
+        .topbar-admin-info small { font-size: .72rem; color: #64748b; text-transform: capitalize; }
+        .admin-avatar-link { display: block; text-decoration: none; flex-shrink: 0; }
+        .admin-avatar-img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2.5px solid #1e3a8a; box-shadow: 0 2px 8px rgba(30,58,138,.20); transition: transform .2s, box-shadow .2s; }
+        .admin-avatar-link:hover .admin-avatar-img { transform: scale(1.08); box-shadow: 0 4px 14px rgba(30,58,138,.35); }
+        .admin-avatar { width: 42px; height: 42px; border-radius: 50%; background: #1e3a8a; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; border: 2px solid #1e3a8a; }
+        .admin-avatar-link:hover .admin-avatar { background: #2563eb; }
+    </style>
     @stack('styles')
 </head>
 <body class="admin-body">
@@ -32,6 +44,11 @@
                 <li>
                     <a href="{{ route('admin.users.index') }}" class="sidebar-link {{ request()->routeIs('admin.users*') ? 'active' : '' }}">
                         <i class="fas fa-users"></i><span>Kelola Users</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ route('admin.kost.index') }}" class="sidebar-link {{ request()->routeIs('admin.kost*') ? 'active' : '' }}">
+                        <i class="fas fa-home"></i><span>Kelola Kost</span>
                     </a>
                 </li>
                 <li>
@@ -83,12 +100,27 @@
     <main class="admin-main" id="adminMain">
         <header class="topbar">
             <div class="topbar-left">
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
                 <div class="topbar-title"><h2>@yield('page_title', 'Dashboard')</h2></div>
             </div>
             <div class="topbar-right">
                 <div class="topbar-admin">
-                    <strong>{{ auth()->user()->username }}</strong>
-                    <div class="admin-avatar"><i class="fas fa-user"></i></div>
+                    <div class="topbar-admin-info">
+                        <strong>{{ auth()->user()->username }}</strong>
+                        <small>{{ ucfirst(auth()->user()->role ?? 'admin') }}</small>
+                    </div>
+                    <a href="{{ route('admin.profil') }}" class="admin-avatar-link" title="Profil Saya">
+                        @php $adminFoto = auth()->user()->profile?->foto; @endphp
+                        @if($adminFoto)
+                            <img src="{{ asset('storage/' . $adminFoto) }}"
+                                 class="admin-avatar-img"
+                                 alt="Foto Profil">
+                        @else
+                            <div class="admin-avatar"><i class="fas fa-user"></i></div>
+                        @endif
+                    </a>
                 </div>
             </div>
         </header>
@@ -97,7 +129,10 @@
             @if(session('success'))
                 <div class="alert-admin alert-success-admin">{{ session('success') }}</div>
             @endif
-            
+            @if(session('error'))
+                <div class="alert-admin alert-danger-admin">{{ session('error') }}</div>
+            @endif
+
             @yield('content')
         </div>
     </main>
@@ -122,7 +157,7 @@
             if (result.isConfirmed) {
                 document.getElementById('logout-form').submit();
             }
-        })
+        });
     }
 
     function openModal(id) {
@@ -148,8 +183,9 @@
         document.getElementById('formEditWilayah').action = '/admin/wilayah/' + id;
         openModal('modalEditWilayah');
     }
-    src="https://cdn.jsdelivr.net/npm/sweetalert2@11">
-    function confirmDelete(url, nama = 'data ini') {
+
+    function confirmDelete(url, nama) {
+        nama = nama || 'data ini';
         Swal.fire({
             title: 'Yakin ingin hapus?',
             text: "Data " + nama + " akan dihapus permanen!",
@@ -162,8 +198,6 @@
             reverseButtons: true
         }).then((result) => {
             if (result.isConfirmed) {
-
-                // buat form otomatis
                 let form = document.createElement('form');
                 form.method = 'POST';
                 form.action = url;
@@ -180,7 +214,6 @@
 
                 form.appendChild(csrf);
                 form.appendChild(method);
-
                 document.body.appendChild(form);
                 form.submit();
             }

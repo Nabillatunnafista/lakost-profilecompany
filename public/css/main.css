@@ -590,7 +590,7 @@ footer {
     }
 
     .nav-links.open { 
-        display: flex; 
+        display: flex !important; 
     }
 
     .nav-links a { 
@@ -628,5 +628,10 @@ footer {
         width: auto;
         font-size: 15px;
         padding: 10px 20px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
     }
 }
